@@ -38,7 +38,7 @@ export function buildSalesHome(html){
   const gridStart=purchase.indexOf('<div class="shopgrid">');
   const gridEnd=purchase.indexOf('<p class="shop-note">',gridStart);
   if(gridStart<0||gridEnd<0)throw new Error('Purchase panel is incomplete.');
-  const allStores=`<div id="edition-ebook"><h4 class="edition-label">전자책 · 11,900원</h4><div class="shopgrid">${stores('ebook')}<a class="shop" href="https://www.aladin.co.kr/search/wsearchresult.aspx?AuthorSearch=%ec%9d%b4%ec%9e%90%ec%9a%b4@10770557&amp;BranchType=9" target="_blank" rel="noopener noreferrer" data-track="home_ebook_series_aladin"><span class="shop-name">알라딘</span><span class="shop-format">전자책 2·3권 목록</span></a></div></div><div id="edition-paper"><h4 class="edition-label">종이책 · 17,700원</h4><div class="shopgrid">${stores('paper')}</div></div>\n`;
+  const allStores=`<div id="edition-ebook"><h4 class="edition-label">전자책 · 11,900원</h4><div class="shopgrid">${stores('ebook')}<a class="shop" href="https://www.aladin.co.kr/search/wsearchresult.aspx?AuthorSearch=%ec%9d%b4%ec%9e%90%ec%9a%b4@10770557&amp;BranchType=9" target="_blank" rel="noopener noreferrer" data-track="home_ebook_series_aladin"><span class="shop-name">알라딘</span><span class="shop-format">전자책 저자 검색</span></a></div><p class="shop-note">알라딘에서 1권을 찾을 때는 《매듭 1 문지방을 넘어온 것들》 또는 ISBN <bdi>9791143814852</bdi>로 검색하세요.</p></div><div id="edition-paper"><h4 class="edition-label">종이책 · 17,700원</h4><div class="shopgrid">${stores('paper')}</div></div>\n`;
   purchase=(purchase.slice(0,gridStart)+allStores+purchase.slice(gridEnd))
     .replace('이야기는 여기서 시작됩니다.','구매처 안내')
     .replace('서점별로 제공되는 판형이 다릅니다. 원하는 구매처를 선택해 주세요.','원하는 책 형태와 구매처를 선택해 주세요.')

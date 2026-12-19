@@ -16,7 +16,9 @@ test('home retains the original design and puts reviews and purchases before wor
   assert.ok(!page.includes('sales-home.js'));
   assert.match(page,/id="edition-ebook"/);assert.match(page,/id="edition-paper"/);
   assert.match(page,/S000220619545/);assert.match(page,/193866498/);assert.match(page,/398378496/);
-  assert.match(page,/전자책 2·3권 목록/);
+  assert.match(page,/전자책 저자 검색/);
+  assert.match(page,/9791143814852/);
+  assert.doesNotMatch(page,/2·3권 목록/);
 });
 test('all ten genuine reviews survive once with the four gifted disclosures and the eight screenshots',()=>{
   const ids=[...page.matchAll(/data-review-id="([^"]+)"/g)].map(x=>x[1]);
