@@ -113,3 +113,17 @@ footer a{padding:10px 0}
 }
 @media(max-width:390px){.wrap{width:calc(100% - 32px)}.brand span{max-width:92px}.hero{padding-top:32px}.book-heading{padding-right:90px}.genre{font-size:14px}h1 img{width:86px}.subtitle{font-size:22px}.book-art{margin-inline:-16px}.store-grid{column-gap:16px}.store>span:first-child{font-size:20px}.edition strong{font-size:24px}.story h2{font-size:29px}.reviews h2{font-size:26px}.review-card{padding-inline:15px}.closing p{font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page-atmosphere:before,.story:before{animation:none}.store,.store-arrow{transition:none}.motion-toggle{display:none}}
+
+.page-atmosphere:before,.story:before{animation:none}
+.genre strong{display:block;font:500 clamp(21px,3vw,30px)/1.6 var(--sans);color:var(--gold)}
+.first-actions{display:flex;gap:10px;margin-top:20px;align-items:stretch}
+.first-actions a{background:#e5c99d;border:1px solid #e5c99d;color:#101318;text-align:center;display:grid;place-items:center;padding:10px 14px;min-height:50px;font-size:16px;font-weight:600;border-radius:2px}
+.first-actions a+a{background:transparent;color:var(--ink);border-color:#827b72}
+.review-card{background:none;box-shadow:none;border:none;border-top:1px solid var(--line);border-radius:0;padding-inline:0}
+@media(max-width:760px){
+ .site-header{min-height:68px}.book-heading{padding-right:0}
+ .genre{margin:0 0 10px}.genre strong{font-size:clamp(19px,5.45vw,26px)}
+ .first-actions a{flex:auto;padding:9px 5px;font-size:16px}
+ .book-art{margin-top:14px}.coastal-frame img{max-height:460px;aspect-ratio:1;object-position:50% 51%}
+ .book-details .intro{margin-top:16px}.subtitle{font-size:clamp(19px,5.5vw,25px)}
+}

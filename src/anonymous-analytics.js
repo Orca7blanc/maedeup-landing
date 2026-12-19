@@ -21,8 +21,10 @@ export const ANALYTICS_SCRIPT = String.raw`<script id="seed-anonymous-analytics"
 
   function validAttribution(value) {
     if (value && value.utmSource === 'meta' && value.utmMedium === 'paid_social' &&
-        value.utmCampaign === 'maedeup_book1' && /^[ABC]$/.test(value.adVariant || '')) {
-      return {utmSource: 'meta', utmMedium: 'paid_social', utmCampaign: 'maedeup_book1', adVariant: value.adVariant};
+        typeof value.adVariant === 'string' &&
+        ((value.utmCampaign === 'maedeup_book1' && /^[ABCDEFH]$/.test(value.adVariant)) ||
+         (value.utmCampaign === 'maedeup_round3' && /^[CDEFH]$/.test(value.adVariant)))) {
+      return {utmSource: 'meta', utmMedium: 'paid_social', utmCampaign: value.utmCampaign, adVariant: value.adVariant};
     }
     return {utmSource: '', utmMedium: '', utmCampaign: '', adVariant: ''};
   }
@@ -50,7 +52,8 @@ export const ANALYTICS_SCRIPT = String.raw`<script id="seed-anonymous-analytics"
     // A new explicit ad arrival starts a distinct visit. An untagged internal
     // navigation keeps this tab's current visit, but never an expired campaign.
     const differentAd = isArrival && arrivalAttribution.adVariant &&
-      arrivalAttribution.adVariant !== previousAttribution.adVariant;
+      (arrivalAttribution.adVariant !== previousAttribution.adVariant ||
+       arrivalAttribution.utmCampaign !== previousAttribution.utmCampaign);
     const isNew = !fresh || differentAd;
     memorySession = {
       id: isNew ? crypto.randomUUID() : old.id,

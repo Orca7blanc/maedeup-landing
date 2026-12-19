@@ -246,3 +246,24 @@ test('failed sendBeacon falls back to keepalive fetch', () => {
   assert.equal(b.events.at(-1).eventType, 'engaged_time');
   assert.equal(b.requests.at(-1).init.keepalive, true);
 });
+
+test('round 3 starts a separate session even for the same C label, keeps store attribution through the sample', () => {
+  const b=browser();
+  b.open('/?'+campaignQuery('C'));
+  for(const tag of ['C','D','H','E','F']){
+    const q=campaignQuery(tag).replace('maedeup_book1','maedeup_round3');
+    const page=tag==='F'?'/read':'/';
+    const first=b.events.length;
+    b.open(page+'?'+q);
+    b.open('/preview?from='+(tag==='F'?'ebook':'home')+'&'+q);
+    b.open(page+'?'+q).click(tag==='F'?'ebook_bookstore_ridi_F':'home_ebook_book1_ridi');
+    const visit=b.events.slice(first);
+    assert.equal(visit.length,4);
+    assert.notEqual(visit[0].sessionId,b.events[first-1].sessionId);
+    for(const row of visit){
+      assert.equal(row.sessionId,visit[0].sessionId);
+      assert.equal(row.adVariant,tag);
+      assert.equal(row.utmCampaign,'maedeup_round3');
+    }
+  }
+});

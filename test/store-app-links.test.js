@@ -171,7 +171,7 @@ test('both landing pages load the revised app script and read attribution runs f
     assert.match(html, /<script src="\/store-app-links\.js\?v=20261020" defer><\/script>/);
     assert.doesNotMatch(html, /store-app-links\.js\?v=20261019/);
   }
-  assert.ok(ebook.indexOf('<script src="/read.js" defer>') < ebook.indexOf('<script src="/store-app-links.js'));
+  assert.ok(ebook.indexOf('<script src="/read.js?v=3" defer>') < ebook.indexOf('<script src="/store-app-links.js'));
 });
 
 test('enhancement preserves original web destinations, target behavior and attribution', () => {

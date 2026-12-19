@@ -1,26 +1,23 @@
-# 매듭 랜딩페이지
+# 매듭 경상도편
 
-Cloudflare Workers Static Assets + D1 결과공유 게시판.
+Cloudflare Worker가 홈페이지, 전자책 1권 안내, 1권 미리읽기를 제공합니다.
+홈페이지 문안은 public/index.html, 광고별 첫 문장은 src/sales-home.js,
+실제 후기와 출처는 src/reader-reviews.js에서 관리합니다. 첫 화면 카피는 서버가 정합니다.
+실제 페이지는 Worker를 통해 확인하세요. 정적 HTML만 열면 서점과 후기 등의 자리가 비어 있습니다.
 
-## 홈페이지 로딩
+## 광고별 도착 주소
 
-홈페이지 이미지는 `public/landing-media/`의 원본 파일로 제공한다. 파일명에
-내용 해시를 포함하므로 이미지를 바꾸면 새 파일명을 사용한다. 아래쪽 이미지는
-지연 로딩하며, 첫 화면의 제목과 책 표지는 바로 요청한다. `/assets/`는 SeeD
-프록시 경로이므로 홈페이지 이미지를 그 경로에 넣지 않는다.
+- 3차 광고는 utm_source=meta, utm_medium=paid_social, utm_campaign=maedeup_round3에 utm_content=C, D, H, E, F 중 하나를 사용합니다. F는 /read, 나머지는 /로 연결합니다.
+- 검수 링크에는 &analytics=off 를 붙입니다. 광고 관리자에는 검수용 링크를 넣지 마세요.
+- 1·2차 maedeup_book1의 C에는 2차 무학산 방문이 섞여 있습니다. 재집행할 때 기존 D를 그대로 복제하지 마세요.
+- 3차 maedeup_round3에서만 C와 D를 직접 비교할 수 있습니다. 통계 화면에서 3차 C의 내부 집계 키는 C3입니다.
+- /read와 홈페이지에서 미리읽기를 거쳐도 매체·캠페인·소재와 검수 제외 설정을 유지합니다.
+- 방문, 미리읽기, 서점 이동은 기존 익명 통계로 셉니다. 서점 이동은 결제를 의미하지 않습니다. 서점 앱이나 외부 웹 링크에 방문자 정보를 넣지 않습니다.
+- 관리용 통계는 /seed/dashboard에서 열립니다. 새 광고 코드를 추가할 때는 수집기와 집계 쿼리도 함께 갱신해야 합니다.
+- 기존 유형 테스트와 공유 게시판은 운영을 종료했습니다. 옛 주소는 책 소개로 연결되고 참여자 데이터는 삭제하지 않습니다.
+- /seed 연재와 /seed-api/ 프록시, 예약 작업은 독립적으로 유지합니다. /assets/는 연재 프록시 전용입니다.
 
-KoPub과 Pretendard의 기존 서체를 유지하되 글꼴 다운로드가 첫 화면을 막지 않도록
-기본 글꼴로 먼저 표시한다. 이미지 분리는 원본 바이트를 보존하며 화질을 바꾸지 않는다.
+## 검증
 
-첫 배포 후 Cloudflare Dashboard > Worker > Bindings > Add binding > D1 database 에서 변수명을 `DB`로 지정하고 기존 `maedeup-survivors` 데이터베이스를 선택하세요.
-
-## 전자책 1권 광고 도착지
-
-`/read`는 첫 권의 가격, 독자 후기, 리디·교보문고 전자책 상세페이지와 미리보기를 담은 가벼운 구매 안내입니다. 기존 홈페이지의 구매 링크는 유지합니다. 교보문고 상세페이지는 성인인증 로그인을 요구합니다.
-
-광고 A/B/C는 같은 페이지를 사용하고 `utm_content=A`, `B`, `C`로 구분합니다.
-`/read?utm_source=meta&utm_medium=paid_social&utm_campaign=maedeup_book1&utm_content=A`
-
-미리보기의 `from=ebook` 방문에 한해 구매 버튼이 `/read#stores`로 돌아옵니다. 허용된 캠페인 값만 전달합니다. 검수에는 `analytics=off`를 사용하세요.
-
-기존 익명 통계 수집기를 사용해 방문·서점 이동·미리보기 클릭 이름에 광고 구분을 붙입니다. 외부 서점의 결제 완료는 수집하지 않으며, 이 클릭을 구매 전환으로 간주하지 않습니다. Meta Pixel/Purchase 연동을 추가한 변경은 아닙니다.
+node --test 로 랜딩페이지, 미리읽기 복귀, 서점 앱과 익명 통계 회귀 테스트를 실행합니다.
+public/landing-media/ 이미지를 바꿀 때는 파일 이름의 해시도 바꾸세요.
