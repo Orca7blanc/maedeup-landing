@@ -11,7 +11,7 @@ const ORDER_STYLE=`<style id="home-order-adjustments">
 .edition-label{font-family:var(--font-ui)!important;font-size:17px;line-height:1.7;color:var(--gold2);margin:22px 0 12px}.edition-label:first-child{margin-top:0}
 #survival-test .recent-survivors{text-align:left}#survival-test .recent-survivors h3{font-size:26px;margin-bottom:0}
 #survival-test .test-description{font-size:17px;line-height:1.9;margin:-12px 0 30px}
-@media(prefers-reduced-motion:reduce){.text-phase{animation:none!important}.phase-1,.phase-2{display:none!important}.phase-3{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.text-phase{animation:none!important;transition:none!important;opacity:1!important}}
 </style>`;
 
 /** Reorder the original dark landing page without replacing its visual design. */

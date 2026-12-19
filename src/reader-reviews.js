@@ -146,7 +146,7 @@ export function renderSalesReviews(){
 export function renderUnfoldedReaderReviews(){
   const style=REVIEW_STYLE.replace(/font-size:(\d+(?:\.\d+)?)px/g,(declaration,size)=>Number(size)<14?'font-size:14px':declaration);
   const byId=new Map(REVIEWS.map(review=>[review.id,review]));
-  const order=['yes24-tj','kkamangsae','kyobo-ls','ridi-tot','kyobo-mi','kyobo-tj','egg','soso','kyobo-yo','nanan'];
+  const order=['kyobo-mi','kyobo-ls','ridi-tot','yes24-tj','kkamangsae','kyobo-tj','egg','soso','kyobo-yo','nanan'];
   const cards=order.map(id=>{
     const r=byId.get(id);
     const topic=r.topic?'<span>'+escapeHtml(r.topic)+'</span>':'';

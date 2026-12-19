@@ -23,3 +23,10 @@ test('ebook stores retain verified destinations and label later-volume listings'
   assert.match(page,/알라딘<small>전자책 2·3권 목록/);
   assert.match(page,/11,900/);
 });
+
+test('the ebook page leads with a review for each volume in reading order',()=>{
+  const page=readFileSync(new URL('../public/read.html',import.meta.url),'utf8');
+  const ids=[...page.matchAll(/data-review-id="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(ids,['kyobo-mi','kyobo-ls','ridi-tot','yes24-tj','kkamangsae','kyobo-tj','egg','soso','kyobo-yo','nanan']);
+  assert.equal([...page.matchAll(/review-badge gifted/g)].length,4);
+});
