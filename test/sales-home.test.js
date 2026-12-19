@@ -38,7 +38,7 @@ test('home preview round-trip returns to combined purchasing with approved attri
   assert.equal(ebookReturnUrl(new URL('https://example.com/preview?from=home&utm_source=meta&utm_medium=paid_social&utm_campaign=maedeup_book1&utm_content=B&analytics=off&email=private@example.com&next=https://evil.example')),'/?utm_source=meta&utm_medium=paid_social&utm_campaign=maedeup_book1&utm_content=B&analytics=off#read');
 });
 
-for(const [variant,phrase] of Object.entries({C:'지역마다',D:'창원 무학산',E:'두 번째',F:'11,900원',H:'눈소리가'})){
+for(const [variant,phrase] of Object.entries({C:'지역마다',D:'창원 무학산',E:'두 번째',F:'11,900원',H:'한여름 장마철, 의령 한우산.<br>“눈소리가 안 들려?”'})){
   test(variant+' opening and round trip are server-rendered, only with approved labels',()=>{
     const tags='utm_source=meta&utm_medium=paid_social&utm_campaign=maedeup_round3&utm_content='+variant;
     const html=buildSalesHome(original, new URL('https://example.org/?'+tags+'&analytics=off&email=never'));
