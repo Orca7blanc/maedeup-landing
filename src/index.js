@@ -7,7 +7,9 @@ const SEED_ORIGIN = 'https://seed-serial.totorolhj.chatgpt.site';
 
 const MAEDEUP_SEO_TITLE = '《매듭》 공식 사이트 | 이자운 K-오컬트 장편소설';
 const MAEDEUP_SEO_DESCRIPTION = '《문지방을 넘어온 것들》로 시작되는 이자운의 K-오컬트 장편소설 《매듭》 공식 사이트. 작품 소개와 실제 독자 후기, 1권 미리읽기, 전자책·종이책 구매처를 만나보세요.';
-const MAEDEUP_URL = 'https://maedeup-landing.orca7blanc.workers.dev/';
+const LEGACY_HOST = 'maedeup-landing.orca7blanc.workers.dev';
+const MAEDEUP_URL = `https://${LEGACY_HOST}/`;
+const CURRENT_HOME = 'https://maedeupbook.pages.dev/';
 const MAEDEUP_SEO_HEAD = `<link rel="canonical" href="${MAEDEUP_URL}"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="ko_KR"/>
@@ -33,6 +35,14 @@ function json(data,status=200){return new Response(JSON.stringify(data),{status,
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const isHome = url.pathname === '/' || url.pathname === '/index.html';
+    if (url.hostname === LEGACY_HOST && isHome && (request.method === 'GET' || request.method === 'HEAD')) {
+      // Keep the original campaign codes, including repeated and URL-encoded values.
+      return new Response(null, {
+        status: 302,
+        headers: { 'Location': CURRENT_HOME + url.search, 'Cache-Control': 'no-store' }
+      });
+    }
     if (url.pathname === '/social/health' && request.method === 'GET') {
       return handleSocialHealth(env);
     }
@@ -65,7 +75,7 @@ export default {
     if (url.pathname.startsWith('/api/')) return json({error:'Not found'},404);
     const assetResponse = await env.ASSETS.fetch(request);
     if (assetResponse.headers.get('content-type')?.includes('text/html')) {
-      if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
+      if (request.method === 'GET' && isHome) {
         return addHomepageMetadata(await salesHomeResponse(assetResponse,url));
       }
       if (url.pathname === '/preview' || url.pathname === '/preview.html') {

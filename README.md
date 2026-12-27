@@ -1,13 +1,14 @@
 # 매듭 경상도편
 
-Cloudflare Worker가 홈페이지, 전자책 1권 안내, 1권 미리읽기를 제공합니다.
-홈페이지 문안은 public/index.html, 광고별 첫 문장은 src/sales-home.js,
-실제 후기와 출처는 src/reader-reviews.js에서 관리합니다. 첫 화면 카피는 서버가 정합니다.
-실제 페이지는 Worker를 통해 확인하세요. 정적 HTML만 열면 서점과 후기 등의 자리가 비어 있습니다.
+현재 홈페이지는 [매듭 공식 사이트](https://maedeupbook.pages.dev/)입니다.
+기존 `maedeup-landing.orca7blanc.workers.dev`의 `/`와 `/index.html`로 들어오는 GET·HEAD 요청은
+주소의 쿼리 문자열을 유지한 채 새 홈페이지로 이동합니다(302).
+전자책 안내 `/read`, 미리읽기 `/preview`, 후기 원문 `/reviews/`는 계속 이 Worker에서 제공합니다.
+기존 홈페이지 문안과 광고별 첫 문장은 `public/index.html`, `src/sales-home.js`에 남아 있습니다.
 
 ## 광고별 도착 주소
 
-- 3차 광고는 utm_source=meta, utm_medium=paid_social, utm_campaign=maedeup_round3에 utm_content=C, D, H, E, F 중 하나를 사용합니다. F는 /read, 나머지는 /로 연결합니다.
+- 현재 3차 피드 광고 5종은 새 홈페이지에 직접 연결합니다. 공통 값은 `utm_source=meta`, `utm_medium=paid_social`, `utm_campaign=maedeup_round3`이며 `utm_content`는 A, B, C, D, H 중 하나입니다.
 - 검수 링크에는 &analytics=off 를 붙입니다. 광고 관리자에는 검수용 링크를 넣지 마세요.
 - 1·2차 maedeup_book1의 C에는 2차 무학산 방문이 섞여 있습니다. 재집행할 때 기존 D를 그대로 복제하지 마세요.
 - 3차 maedeup_round3에서만 C와 D를 직접 비교할 수 있습니다. 통계 화면에서 3차 C의 내부 집계 키는 C3입니다.
